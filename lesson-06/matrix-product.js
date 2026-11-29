@@ -185,7 +185,12 @@
   }
 
   byId('matrix-lab').addEventListener('focusin', event => {
-    if (event.target.matches('.matrix-cell input')) revealCell(event.target.closest('td'), 'instant');
+    const input = event.target;
+    if (!input.matches('.matrix-cell input')) return;
+    // Native Tab scrolling runs after focusin in some engines.
+    requestAnimationFrame(() => {
+      if (document.activeElement === input) revealCell(input.closest('td'), 'instant');
+    });
   });
 
   function render(animate) {
