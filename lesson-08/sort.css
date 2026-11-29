@@ -40,7 +40,7 @@
 .legend-sorted { border-color: #73a48e !important; background: #eaf5ef; color: #21664f; }
 .sort-boards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .sort-boards.is-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-.sort-board { min-width: 0; padding: 20px 22px 17px; border: 1px solid #c4cbdf; border-radius: 12px; background: #fff; box-shadow: 0 4px 18px #17235d08; }
+.sort-board { --sort-cell-width: 3.75rem; --sort-gap: 6px; min-width: 0; padding: 20px 22px 17px; border: 1px solid #c4cbdf; border-radius: 12px; background: #fff; box-shadow: 0 4px 18px #17235d08; }
 .sort-board-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
 .sort-board-head h2 { color: var(--blue); font-size: 21px; line-height: 1.5; }
 .sort-board-head h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -54,7 +54,15 @@
 .sort-range-label { min-height: 23px; margin-top: 7px; color: #626c86; font-size: 12px; }
 .sort-chart { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; margin-top: 6px; border-radius: 6px; }
 .sort-chart:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.sort-bars { display: grid; grid-template-columns: repeat(var(--count, 8), minmax(38px, 1fr)); gap: 6px; min-width: calc(var(--count, 8) * 44px - 2px); padding: 8px 2px 6px; }
+/* Both scrollable arrays use the same columns, including room for −99. */
+.sort-bars, .sort-aux-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--count, 8), minmax(var(--sort-cell-width), 1fr));
+  gap: var(--sort-gap);
+  padding-inline: 3px;
+  min-width: calc(var(--count, 8) * (var(--sort-cell-width) + var(--sort-gap)) - var(--sort-gap) + 6px);
+}
+.sort-bars { padding-block: 8px 6px; }
 .sort-item { position: relative; min-width: 0; padding: 5px 3px 6px; border: 2px solid transparent; border-radius: 7px; background: #f7f9ff; text-align: center; transition: background-color 120ms, border-color 120ms; }
 .sort-marker { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 2px; height: 42px; color: var(--blue); font: 700 10px var(--mono); line-height: 1.4; }
 .sort-marker-label { display: inline-block; padding: 1px 2px; border-radius: 3px; white-space: nowrap; }
@@ -68,7 +76,7 @@
 .sort-bar { position: absolute; right: 8%; bottom: 50%; left: 8%; height: var(--height, 0%); min-height: 2px; border: 1px solid #7c8ac3; border-radius: 4px 4px 0 0; background: #b8c6ee; transform-origin: center bottom; }
 .sort-bar.is-negative { top: 50%; bottom: auto; border-radius: 0 0 4px 4px; transform-origin: center top; }
 .sort-value { display: block; color: var(--ink); font: 750 23px var(--mono); font-variant-numeric: tabular-nums; line-height: 1.4; }
-.sort-index { display: block; margin-top: 2px; color: #626c86; font: 11px var(--mono); }
+.sort-index { display: block; margin-top: 2px; color: #4d5973; font: 11px var(--mono); }
 .sort-item-status { display: block; min-height: 20px; margin-top: 5px; color: #626c86; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
 .sort-item.is-outside { opacity: .55; }
 .sort-item.is-sorted { border-color: #8cb7a5; background: #eaf5ef; }
@@ -94,19 +102,19 @@
 progress.sort-board-progress { width: 100%; height: 5px; border: 0; border-radius: 4px; accent-color: var(--blue); background: #edf0f8; }
 .sort-aux { min-width: 0; margin-top: 12px; padding: 12px 0 6px; border-radius: 8px; background: #f7f9ff; }
 .sort-aux-title { margin-bottom: 9px; padding-inline: 12px; color: #505a76; font-size: 12px; font-weight: 650; }
-.sort-aux-cells { display: grid; grid-template-columns: repeat(var(--count, 8), minmax(38px, 1fr)); gap: 6px; width: 100%; min-width: 0; padding: 4px 2px 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.sort-aux-grid { padding-block: 4px 6px; }
+.sort-aux-cells { width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
 .sort-aux-item { min-width: 0; padding: 6px 3px; border: 1px solid #c4cbdf; border-radius: 5px; background: #fff; color: #344578; font: 700 17px var(--mono); text-align: center; }
 .sort-aux-item > span, .sort-aux-item small, .sort-aux-item .sort-index { display: block; margin-top: 4px; color: #626c86; font: 10px var(--mono); }
 .sort-aux-item.is-active { border-color: #b98210; background: #fff1c9; color: #67480b; }
-.sort-aux-item.is-empty { border-color: transparent; background: transparent; color: #8d96af; }
-.sort-aux-item.is-consumed { opacity: .4; }
-.sort-aux-item.is-empty { opacity: .3; }
+.sort-aux-item.is-empty { border-style: dashed; background: transparent; color: #505a76; }
+.sort-aux-item.is-consumed { background: #eff1f5; color: #49536b; }
+.sort-aux-item.is-consumed > strong { text-decoration: line-through; }
+.sort-aux-item .sort-index { color: #505a76; }
 .sort-item.is-segment-start, .sort-aux-item.is-segment-start { box-shadow: -3px 0 0 #2e3c9e; }
-.is-comparison .sort-board { padding: 17px 16px 14px; }
+.is-comparison .sort-board { --sort-cell-width: 3.25rem; --sort-gap: 4px; padding: 17px 16px 14px; }
 .is-comparison .sort-board-head h2 { font-size: 18px; }
 .is-comparison .sort-column { height: 94px; margin-inline: 1px; }
-.is-comparison .sort-bars { gap: 4px; min-width: calc(var(--count, 8) * 42px); }
-.is-comparison .sort-aux-cells { gap: 4px; }
 .is-comparison .sort-item { padding-inline: 1px; }
 .is-comparison .sort-value { font-size: 19px; }
 .is-comparison .sort-board-message { min-height: 48px; font-size: 13px; }
@@ -162,7 +170,7 @@ progress.sort-board-progress { width: 100%; height: 5px; border: 0; border-radiu
   #sort-player { width: 100%; }
   .sort-context { gap: 8px; }
   .sort-legend { gap: 5px 11px; font-size: 11px; }
-  .sort-board, .is-comparison .sort-board { padding: 16px 12px 14px; }
+  .sort-board, .is-comparison .sort-board { --sort-cell-width: 3.25rem; --sort-gap: 4px; padding: 16px 12px 14px; }
   .sort-board-head h2 { font-size: 19px; }
   .sort-column { height: 132px; }
   .sort-metrics { gap: 6px; }

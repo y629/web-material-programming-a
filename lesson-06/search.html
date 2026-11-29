@@ -40,7 +40,7 @@
         <div class="panel-heading"><h2 id="binary-title">二分探索</h2><span class="search-count" id="binary-count">探索 0 回</span></div>
         <div class="search-summary"><span><code>l</code> から <code>r</code> の中央 <code>mid</code> を調べる</span><span class="search-result" id="binary-result" role="status"></span></div>
         <div class="array-scroll" tabindex="0" role="region" aria-label="二分探索の配列。狭い画面では横にスクロールできます"><div class="search-stage binary-stage"><div class="search-marker marker-bound" id="marker-l" hidden></div><div class="search-marker marker-bound" id="marker-r" hidden></div><div class="search-marker marker-mid" id="marker-mid" hidden></div><div class="search-cells" id="binary-cells"></div><div class="range-band" id="range-band" hidden></div></div></div>
-        <div class="binary-legend"><span>枠内：今回の探索範囲</span><span class="excluded-key">薄い要素：探索範囲の外</span><span><code>mid = (l + r) / 2</code>（整数除算）</span></div>
+        <div class="binary-legend"><span>枠内：今回の探索範囲</span><span class="excluded-key">破線の要素：探索範囲の外</span><span><code>mid = (l + r) / 2</code>（整数除算）</span></div>
       </section>
       <details class="search-code"><summary>Cコードを見る</summary><div class="source-columns">
         <section class="panel source-panel learning-panel"><h2>線形探索</h2><pre><code>int found = -1;

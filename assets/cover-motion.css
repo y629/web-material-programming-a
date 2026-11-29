@@ -1,5 +1,9 @@
 /* Artwork only: headings, links and page geometry stay still. */
 [data-cover-motion] { position: relative; }
+/* The artwork can only start once the pause button works. */
+[data-cover-motion]:not(.cover-motion-ready) :is(.course-art, .cover-illustration, [data-cover-motion-element]) {
+  animation: none;
+}
 [data-cover-motion] .course-art,
 [data-cover-motion] .cover-illustration {
   animation: cover-art-enter 650ms cubic-bezier(.2,.8,.25,1.18) both;

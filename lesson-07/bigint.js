@@ -162,7 +162,16 @@
     }
     byId('result-label').textContent = state ? '最後に完成した数（' + expression(state.completed) + '）' : '最後に完成した数';
     const text = state ? grouped(state.value) : '—';
-    if (byId('result-value').textContent !== text) byId('result-value').textContent = text;
+    const result = byId('result-value');
+    if (result.textContent !== text) {
+      const groups = text.split(',');
+      const parts = [];
+      groups.forEach((group, i) => {
+        if (i > 0) parts.push(',', document.createElement('wbr'));
+        parts.push(group);
+      });
+      result.replaceChildren(...parts);
+    }
     byId('result-digits').textContent = state ? state.value.length + ' 桁' : '—';
     byId('target-progress').max = Math.max(target, 1);
     byId('target-progress').value = state ? target === 0 ? 1 : state.completed : 0;

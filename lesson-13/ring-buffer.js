@@ -133,7 +133,10 @@
     byId('rb-fifo').replaceChildren(...fifo.map(value => make('span', 'rb-fifo-token', value)));
     if (!fifo.length) text('rb-fifo', '空');
     text('rb-last-output', now.outputs.length ? now.outputs[now.outputs.length - 1] : '—');
-    byId('rb-output-history').replaceChildren(...now.outputs.map((value, index) => make('span', 'rb-output-token' + (index === now.outputs.length - 1 ? ' is-latest' : ''), value)));
+    const historyBox = byId('rb-output-history');
+    const followingLatest = historyBox.scrollTop + historyBox.clientHeight >= historyBox.scrollHeight - 2;
+    historyBox.replaceChildren(...now.outputs.map((value, index) => make('span', 'rb-output-token' + (index === now.outputs.length - 1 ? ' is-latest' : ''), value)));
+    if (followingLatest) historyBox.scrollTop = historyBox.scrollHeight;
     const finished = mode === 'demo' && cursor === demo.length - 1;
     byId('rb-next').disabled = finished;
     byId('rb-end').disabled = finished;

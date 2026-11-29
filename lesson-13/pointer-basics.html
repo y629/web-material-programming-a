@@ -31,7 +31,7 @@
       <div class="secondary-actions"><button id="pb-back" type="button" disabled class="learning-action">← 1つ戻る</button><button id="pb-reset" type="button" class="learning-action">最初へ</button><button id="pb-end" type="button" class="learning-action">結果まで</button><button id="pb-default" type="button" class="learning-action">資料の初期値</button><span id="pb-step-count">0 / 4 ステップ</span></div>
       <nav id="pb-stages" class="pb-stages" aria-label="実行する操作"><button type="button" data-stage="0" aria-current="step">準備</button><button type="button" data-stage="1">① val1 を指す</button><button type="button" data-stage="2">② 値を代入</button><button type="button" data-stage="3">③ val2 を指す</button><button type="button" data-stage="4">④ 値を加算</button></nav>
       <div class="pb-operation"><span id="pb-operation-kind">準備</span><code id="pb-operation-code">int val1, val2, *p_val;</code><p id="pb-operation-note">まずは参照先を決めます。</p></div>
-      <section class="pb-memory" id="pb-memory" aria-label="ポインタと変数のメモリ図">
+      <section class="pb-memory" id="pb-memory" tabindex="-1" aria-label="ポインタと変数のメモリ図" aria-describedby="pb-lens-note">
         <svg id="pb-wire-layer" class="pb-wire-layer" aria-hidden="true" focusable="false"><defs><marker id="pb-arrow-tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="4" markerHeight="4" orient="auto"><path d="M1 1L11 6L1 11Z" fill="context-stroke"></path></marker></defs><path id="pb-wire" class="pb-wire" marker-end="url(#pb-arrow-tip)" hidden></path></svg>
         <article class="pb-pointer pb-memory-card" id="pb-pointer-card">
           <div class="pb-card-heading"><h2>p_val</h2><span>int * · 8 B</span></div>

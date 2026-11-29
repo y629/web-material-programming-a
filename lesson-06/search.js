@@ -46,6 +46,8 @@
   function position(id, index, text) {
     const marker = $(id); marker.hidden = index == null;
     if (index == null) return;
+    marker.classList.toggle('at-first', index === 0);
+    marker.classList.toggle('at-last', index === raw.length - 1);
     marker.style.left = 'calc(' + index + ' * (100% + var(--search-gap)) / 11)';
     marker.replaceChildren(); const label = document.createElement('span'); label.textContent = text; marker.append(label);
   }

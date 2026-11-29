@@ -112,6 +112,7 @@
             button.title = 'この出力時点の状態を図で見る';
             button.addEventListener('click', () => {
               player?.stop(); cursor = index + 1; lens = part.lens; render(); selectLens(lens, true);
+              board.focus({ preventScroll: true });
               board.scrollIntoView?.({ block: 'center', behavior: motion?.enabled ? 'smooth' : 'auto' });
             });
             line.append(button);

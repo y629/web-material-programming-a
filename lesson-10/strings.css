@@ -45,7 +45,7 @@
 .char-cell.is-skipped { background: #fff0ef; border-color: #ba5260; box-shadow: inset 0 -4px #ba5260; }
 .char-cell.is-skipped .cell-value { text-decoration: line-through; text-decoration-color: #a52c3b; }
 .char-cell.is-outside { background: #f4f5f7; border-color: #dddfe6; }
-.char-cell.is-outside .cell-value { color: #8b92a2; }
+.char-cell.is-outside .cell-value { color: #596479; }
 .char-cell.is-terminator .cell-value { color: var(--blue); font-size: 25px; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; color: #566280; font-size: 12px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }

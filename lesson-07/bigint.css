@@ -5,7 +5,7 @@
 .target-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-bottom: 18px; }
 .target-field { display: flex; align-items: center; gap: 10px; color: var(--blue); font-size: 18px; font-weight: 700; }
 .target-field .math-symbol { margin-left: -6px; }
-#target-n { width: 92px; min-height: 46px; padding: 6px 10px; border: 2px solid #8da3d7; border-radius: 6px; background: #f4f7ff; color: var(--ink); text-align: center; font: 750 23px var(--mono); }
+#target-n { width: 7.5rem; min-height: 46px; padding: 6px 10px; border: 2px solid #8da3d7; border-radius: 6px; background: #f4f7ff; color: var(--ink); text-align: center; font: 750 23px var(--mono); }
 #target-n:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 #target-n[aria-invalid="true"] { border-color: #a32633; background: #fff0f1; }
 .target-controls .lesson-preset-row { margin: 0; }
@@ -35,7 +35,7 @@
 .digit-cell { position: relative; flex: 0 0 76px; width: 76px; min-height: 122px; padding: 11px 5px 8px; border: 2px solid #c4cbdf; border-radius: 8px; background: #fafbfe; text-align: center; transition: background-color 130ms, border-color 130ms, box-shadow 130ms; }
 .digit-index { display: block; color: #505a76; font: 12px var(--mono); }
 .digit-value { display: block; margin-block: 12px 8px; color: var(--ink); font: 750 30px var(--mono); line-height: 1.2; font-variant-numeric: tabular-nums; }
-.digit-state { display: block; min-height: 18px; color: #626c86; font-size: 10px; line-height: 1.6; white-space: nowrap; }
+.digit-state { display: block; min-height: 18px; color: #4d5973; font-size: 10px; line-height: 1.6; white-space: nowrap; }
 .digit-cell.is-raw { background: #fff9e9; border-color: #dbc897; }
 .digit-cell.is-processed { background: #eaf5ef; border-color: #8cb7a5; }
 .digit-cell.is-processed .digit-state { color: #21664f; }
@@ -67,7 +67,7 @@
 .result-panel { min-width: 0; padding: 20px 22px; border: 1px solid #c4cbdf; border-radius: 12px; background: #f7f9ff; }
 .result-panel .panel-heading h2 { font-size: 17px; }
 .result-digits { padding: 3px 9px; border-radius: 4px; background: #e1eaff; color: var(--blue); font: 700 13px var(--mono); white-space: nowrap; }
-.result-value { display: block; width: 100%; min-width: 0; margin-top: 16px; color: var(--blue); font: 750 clamp(21px, 2.1vw, 27px) var(--mono); font-variant-numeric: tabular-nums; line-height: 1.65; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+.result-value { display: block; width: 100%; min-width: 0; margin-top: 16px; color: var(--blue); font: 750 clamp(21px, 2.1vw, 27px) var(--mono); font-variant-numeric: tabular-nums; line-height: 1.65; white-space: normal; overflow-wrap: anywhere; }
 .progress-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 20px 0 8px; color: #505a76; font-size: 13px; }
 #lesson-complete { color: #21664f; font-weight: 750; }
 #target-progress { display: block; width: 100%; height: 6px; border: 0; border-radius: 4px; overflow: hidden; accent-color: var(--blue); background: #edf0f8; }

@@ -35,7 +35,7 @@
 .value-nudge { display: flex; justify-content: flex-end; gap: 8px; flex-basis: 100%; }
 .value-nudge button { min-width: 76px; min-height: 42px; padding: 6px 14px; border: 1px solid var(--blue); border-radius: 5px; background: var(--blue-soft); color: var(--blue); font: 700 17px var(--mono); box-shadow: 0 2px 0 #c4cee8; }
 .value-nudge button:hover:enabled { background: #dce8ff; }
-.value-nudge button:disabled { background: #f0f2f6; color: #647087; border-color: #c4cbda; box-shadow: none; }
+.value-nudge button:disabled { background: #f0f2f6; color: #565f73; border-color: #c4cbda; box-shadow: none; }
 .bit-grid-caption { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 12px; color: var(--secondary); font-size: 14px; }
 .bit-grid-caption strong { color: var(--blue); font-family: var(--mono); font-size: 16px; }
 .byte-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 17px; }

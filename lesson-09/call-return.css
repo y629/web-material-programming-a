@@ -37,7 +37,7 @@
 .call-result-box.is-received .function-value, .call-return-box.is-ready .function-value { color: #21664f; }
 .call-typed-value .function-value { color: var(--blue); }
 .call-result-box.is-received .call-typed-value .function-value, .call-return-box.is-ready .call-typed-value .function-value { color: var(--blue); }
-.call-scope.is-finished .call-arguments { opacity: .55; }
+.call-scope.is-finished .call-arguments .function-variable { background: #f0f2f4; border-style: dashed; }
 .call-bridge { display: flex; flex-direction: column; justify-content: center; gap: 28px; }
 .call-route { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 1px; padding: 11px 4px; border: 1px solid #d5dcef; border-radius: 7px; background: #f7f9ff; color: #626c86; text-align: center; }
 .call-route > span:first-child { font-size: 12px; font-weight: 650; }

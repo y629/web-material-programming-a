@@ -36,7 +36,7 @@
 .function-control-return-trail { fill: none; stroke: #bc7d05; stroke-width: 6px; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .function-control-return-head { fill: #bc7d05; opacity: 0; }
 .function-panel.function-main-returned { border-color: #b98210; background: #fff8e7; }
-.function-main-returned .function-status { background: #b98210; color: #fff; font-weight: 750; }
+.function-main-returned .function-status { background: #805806; color: #fff; font-weight: 750; }
 .function-route-returning { border-radius: 9px; background: #fff1c9 !important; color: #67480b !important; box-shadow: 0 0 0 2px #d4a23d; }
 .function-route-returning .call-route-arrow, .function-route-returning.ex-return-path > strong { color: #966005 !important; font-size: 46px; font-weight: 900; }
 .return-type-label { display: inline-block; padding: 3px 8px; border-radius: 5px; font: 750 13px var(--mono); white-space: nowrap; }

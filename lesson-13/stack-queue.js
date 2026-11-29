@@ -78,6 +78,19 @@
     setText('sq-error', invalid ? '−99〜99 の整数を入力してください。' : '');
     byId('sq-in').disabled = invalid;
   }
+  function revealQueueOperation(now) {
+    const viewport = byId('sq-scroll');
+    if (isStack || viewport.scrollWidth <= viewport.clientWidth) return;
+    const queue = now.queue;
+    const movedPointer = now.action?.kind === 'out' ? queue.front : queue.rear;
+    const slot = cells[queue.last?.index ?? movedPointer].node.getBoundingClientRect();
+    const marker = cells[movedPointer].node.getBoundingClientRect();
+    const bounds = viewport.getBoundingClientRect();
+    const left = Math.min(slot.left, marker.left), right = Math.max(slot.right, marker.right);
+    // Show the changed cell and the pointer's new position together, within the diagram.
+    if (left < bounds.left) viewport.scrollLeft += left - bounds.left;
+    else if (right > bounds.right) viewport.scrollLeft += right - bounds.right;
+  }
   function render(animated = false, previous = null) {
     stopEffects();
     const now = state(), part = now[kind];
@@ -104,6 +117,7 @@
       });
       cell.node.setAttribute('aria-label', boundary ? '末尾の1つ先。' + address(index) + '。読み書き不可。' : kind + '[' + index + '] 値 ' + part.buffer[index] + '、' + address(index) + '、' + cell.status.textContent);
     });
+    revealQueueOperation(now);
     pointerNames.forEach(name => {
       setText('sq-' + name + '-address', address(part[name]));
       setText('sq-' + name + '-target', part[name] === now.capacity ? '末尾の1つ先（読み書き不可）' : kind + '[' + part[name] + '] の場所');

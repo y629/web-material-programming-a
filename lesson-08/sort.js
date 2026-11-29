@@ -76,6 +76,8 @@
     const aux = el('div', 'sort-aux'); aux.hidden = true;
     const auxTitle = el('p', 'sort-aux-title', '作業用配列：左右の先頭を比べ、主配列へ書き戻す');
     const auxCells = el('div', 'sort-aux-cells');
+    const auxGrid = el('div', 'sort-aux-grid');
+    auxCells.append(auxGrid);
     auxCells.tabIndex = 0;
     auxCells.setAttribute('role', 'region');
     auxCells.setAttribute('aria-label', 'マージソートの作業用配列。左右にスクロールできます');
@@ -91,12 +93,12 @@
     const step = el('span', 'sort-board-step');
     board.append(heading, order, chart, range, aux, message, metrics, step);
     $('sort-boards').append(board);
-    return { id, board, phase, order, chart, bars, range, aux, auxCells, message, counters, step, cells: [], sources: [], trace: [], shown: null, shownIndex: -1 };
+    return { id, board, phase, order, chart, bars, range, aux, auxCells, auxGrid, message, counters, step, cells: [], sources: [], trace: [], shown: null, shownIndex: -1 };
   }
   function buildCells(view, count) {
-    view.bars.replaceChildren(); view.auxCells.replaceChildren();
+    view.bars.replaceChildren(); view.auxGrid.replaceChildren();
     view.bars.style.setProperty('--count', count);
-    view.auxCells.style.setProperty('--count', count);
+    view.auxGrid.style.setProperty('--count', count);
     view.cells = Array.from({ length: count }, (_, index) => {
       const cell = el('div', 'sort-item');
       const marker = el('span', 'sort-marker');
@@ -116,7 +118,7 @@
       const cell = el('div', 'sort-aux-item');
       const value = el('strong', '', '—');
       const label = el('span', 'sort-index', '[' + index + ']');
-      cell.append(value, label); view.auxCells.append(cell);
+      cell.append(value, label); view.auxGrid.append(cell);
       return { cell, value };
     });
   }
@@ -344,7 +346,15 @@
   }
   if (['asc', 'desc'].includes(params.get('order'))) $('sort-order').value = params.get('order');
   boards = ids.map(buildBoard);
-  boards.forEach(view => view.chart.addEventListener('scroll', () => { view.auxCells.scrollLeft = view.chart.scrollLeft; }));
+  boards.filter(view => view.id === 'merge').forEach(view => {
+    // Keep corresponding indices aligned when either row is scrolled by hand.
+    view.chart.addEventListener('scroll', () => {
+      if (!view.aux.hidden) view.auxCells.scrollLeft = view.chart.scrollLeft;
+    });
+    view.auxCells.addEventListener('scroll', () => {
+      if (!view.aux.hidden) view.chart.scrollLeft = view.auxCells.scrollLeft;
+    });
+  });
   buildSummary(); buildInputs(values); rebuild();
   player = motion?.connectPlayer({ container: $('sort-player'), next, reset,
     canAdvance: () => valid && cursor < length - 1,

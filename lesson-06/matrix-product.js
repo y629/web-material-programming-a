@@ -31,7 +31,9 @@
     const width = values[0].length;
     const caption = element('caption', 'sr-only', '行列 ' + name + '。' + values.length + '行' + width + '列。' + (editable ? '各要素を編集できます。' : '各要素は0から始まります。'));
     table.classList.toggle('is-dense', (width >= 3 && !editable) || width >= 4);
-    table.style.minWidth = (35 + width * (editable ? 58 : width >= 3 ? 88 : 104)) + 'px';
+    // Leave room for a signed input or the largest product sum (−49005).
+    const columnWidth = editable ? 70 : width >= 3 ? 104 : 132;
+    table.style.minWidth = (35 + width * columnWidth) + 'px';
     byId('matrix-' + name.toLowerCase() + '-size').textContent = values.length + ' 行 × ' + width + ' 列';
     const colgroup = element('colgroup');
     for (let c = 0; c <= values[0].length; c++) colgroup.append(element('col'));

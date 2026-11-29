@@ -270,7 +270,8 @@
     $('#tree-source').classList.add('highlight');
     window.LessonMotion?.pulse($('#node-source'), 'focus');
     explain('ソースファイル：<strong>hello.c</strong><br>gcc の入力ファイル');
-    mobileDiagram();
+    // This button explicitly asks to see the file, including when motion is off.
+    $('#node-source').scrollIntoView({behavior: motionEnabled() ? 'smooth' : 'instant', block: 'nearest'});
   });
   reset();
 })();
