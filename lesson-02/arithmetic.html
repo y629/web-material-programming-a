@@ -12,30 +12,31 @@
   <script defer src="./bits-model.js"></script>
   <script defer src="./arithmetic.js"></script>
   <link rel="stylesheet" href="../assets/lesson-motion.css">
+  <link rel="stylesheet" href="../assets/learning-ui.css">
 </head>
 <body>
   <a class="skip-link" href="#arithmetic-lesson">教材へ移動</a>
-  <header class="site-header wrap"><a class="brand" href="../index.html"><span class="brand-mark">A<span>_</span></span><span>プログラミングA</span></a><button class="reset-button" id="arithmetic-reset" type="button">↺ 初期化</button></header>
-  <main class="wrap">
+  <header class="site-header wrap"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">A<span>_</span></span><span>プログラミングA</span></a><button class="reset-button" id="arithmetic-reset" type="button">↺ 初期化</button></header>
+  <main class="wrap learning-page">
     <nav class="breadcrumbs" aria-label="現在地"><ol><li><a href="../index.html">講義一覧</a></li><li><a href="./index.html">第2回</a></li><li><span aria-current="page">加減算とオーバーフロー</span></li></ol></nav>
     <section class="arithmetic-intro"><h1>加減算とオーバーフロー</h1></section>
-    <div class="arithmetic-layout" id="arithmetic-lesson">
-      <section class="arithmetic-panel" aria-labelledby="calculation-title">
-        <div class="arithmetic-heading"><h2 id="calculation-title"><span>01</span> 型と計算</h2></div>
+    <div class="arithmetic-layout" id="arithmetic-lesson" tabindex="-1">
+      <section class="arithmetic-panel learning-panel" aria-labelledby="calculation-title">
+        <div class="arithmetic-heading learning-panel-title"><h2 id="calculation-title"><span>01</span> 型と計算</h2></div>
         <form id="calculation-form" class="calculation-form" novalidate>
           <label class="control-label" for="calculation-type">C言語の整数型</label>
           <select id="calculation-type" aria-describedby="type-detail"></select>
           <p id="type-detail" class="type-detail">32 ビット · 符号なし</p>
           <div class="operand-field"><label class="control-label" for="operand-a">A <span>10進数</span></label><input id="operand-a" type="text" inputmode="text" value="4294967295" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" aria-describedby="error-a number-range"><p class="field-error" id="error-a" role="status"></p></div>
           <div class="operation-row"><div><label class="control-label" for="operator">演算</label><select id="operator"><option value="+">＋</option><option value="-">−</option></select></div><div class="operand-field"><label class="control-label" for="operand-b">B <span>10進数</span></label><input id="operand-b" type="text" inputmode="text" value="1" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" aria-describedby="error-b number-range"><p class="field-error" id="error-b" role="status"></p></div></div>
-          <button class="calculate-button" type="submit">計算</button>
-          <div class="boundary-examples"><h3>境界の例</h3><div><button id="example-max" type="button">最大値 ＋ 1</button><button id="example-min" type="button">最小値 − 1</button></div></div>
+          <button class="calculate-button learning-run" type="submit">計算</button>
+          <div class="boundary-examples"><h3>境界の例</h3><div><button id="example-max" type="button" class="learning-example">最大値 ＋ 1</button><button id="example-min" type="button" class="learning-example">最小値 − 1</button></div></div>
           <section class="number-range" id="number-range" aria-labelledby="range-title"><h3 id="range-title">この型で表せる範囲</h3><dl><div><dt>最小値</dt><dd id="range-min">0</dd></div><div><dt>最大値</dt><dd id="range-max">4294967295</dd></div></dl></section>
           <p class="promotion-note" id="promotion-note">A・Bをどちらも unsigned int として計算します。</p>
         </form>
       </section>
-      <section class="arithmetic-panel result-panel" aria-labelledby="result-title">
-        <div class="arithmetic-heading"><h2 id="result-title"><span>02</span> A・B・結果のビット列</h2><span id="result-width">32 ビット</span></div>
+      <section class="arithmetic-panel result-panel learning-panel" aria-labelledby="result-title">
+        <div class="arithmetic-heading learning-panel-title"><h2 id="result-title"><span>02</span> A・B・結果のビット列</h2><span id="result-width">32 ビット</span></div>
         <div class="result-body"><p class="result-empty" id="result-empty" role="status">未計算</p>
           <div id="result-content" hidden>
             <p class="result-status" id="result-status" role="status"></p>

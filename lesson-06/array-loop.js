@@ -23,9 +23,11 @@
     const box = document.createElement('div'); box.className = 'metric';
     const title = document.createElement('dt'); title.textContent = name;
     const label = document.createElement('span'); label.textContent = labels[name]; title.append(label);
-    const value = document.createElement('dd'); value.textContent = '—';
+    const definition = document.createElement('dd');
+    const value = document.createElement('span'); value.className = 'metric-value'; value.textContent = '—';
     const note = document.createElement('small'); note.textContent = '未初期化';
-    box.append(title, value, note); $('variables').append(box); metricNodes[name] = {box, value, note};
+    definition.append(value, note);
+    box.append(title, definition); $('variables').append(box); metricNodes[name] = {box, value, note};
   });
   function rebuild() {
     player?.stop();

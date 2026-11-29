@@ -13,15 +13,16 @@
   <script defer src="./pointer-functions-model.js"></script>
   <script defer src="./pointer-functions.js"></script>
   <link rel="stylesheet" href="../assets/lesson-motion.css">
+  <link rel="stylesheet" href="../assets/learning-ui.css">
 </head>
 <body data-pointer-function="divide">
   <a class="skip-link" href="#pf-lab">教材へ移動</a>
-  <header class="site-header wrap"><a class="brand" href="../index.html"><span class="brand-mark">A<span>_</span></span><span>プログラミングA</span></a></header>
-  <main class="wrap pointer-main">
+  <header class="site-header wrap"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">A<span>_</span></span><span>プログラミングA</span></a></header>
+  <main class="wrap pointer-main learning-page">
     <nav class="breadcrumbs" aria-label="現在地"><ol><li><a href="../index.html">講義一覧</a></li><li><a href="./index.html">第13回</a></li><li><span aria-current="page">13-3：商と余り</span></li></ol></nav>
     <h1>商と余りを、2つの変数に書き込む</h1>
     <p class="intro">商・余りの保存先を渡すと、void型の関数から2つの変数を更新できます。</p>
-    <section class="pointer-source" aria-labelledby="pf-code-summary">
+    <section class="pointer-source learning-panel" aria-labelledby="pf-code-summary">
       <div class="pointer-source-heading"><h2 id="pf-code-summary">ex13-3.c（ひな形）</h2><a href="#pf-lab">可視化を操作する ↓</a></div>
       <pre tabindex="0" role="region" aria-labelledby="pf-code-summary"><code id="pf-code">#include &lt;stdio.h&gt;
 
@@ -41,10 +42,10 @@ int main(void) {
     </section>
     <section id="pf-lab" tabindex="-1" aria-label="ポインタを仮引数に持つ関数">
       <div id="pf-view">
-        <div class="pf-inputs"><label for="pf-a"><span id="pf-a-label">割られる数 a</span><input id="pf-a" type="number" min="-999" max="999" step="1" value="100" aria-describedby="pf-input-note pf-error"></label><label for="pf-b"><span id="pf-b-label">割る数 b</span><input id="pf-b" type="number" min="-999" max="999" step="1" value="9" aria-describedby="pf-input-note pf-error"></label><button id="pf-default" type="button">資料の値</button><p id="pf-input-note">−999〜999の整数。割る数は0以外。編集すると最初に戻ります。</p></div>
+        <div class="pf-inputs learning-settings"><label for="pf-a"><span id="pf-a-label">割られる数 a</span><input id="pf-a" type="number" min="-999" max="999" step="1" value="100" aria-describedby="pf-input-note pf-error"></label><label for="pf-b"><span id="pf-b-label">割る数 b</span><input id="pf-b" type="number" min="-999" max="999" step="1" value="9" aria-describedby="pf-input-note pf-error"></label><button id="pf-default" type="button" class="learning-example">資料の値</button><p id="pf-input-note">−999〜999の整数。割る数は0以外。編集すると最初に戻ります。</p></div>
         <p id="pf-error" class="input-error" role="alert" hidden></p>
-        <div class="pf-toolbar"><button id="pf-next" class="primary" type="button">1ステップ →</button><div id="pf-player"></div></div>
-        <div class="pf-secondary"><button id="pf-back" type="button" disabled>← 1つ戻る</button><button id="pf-reset" type="button" disabled>最初へ</button><button id="pf-end" type="button">結果まで</button><span id="pf-progress">0 / 5 ステップ</span></div>
+        <div class="pf-toolbar learning-toolbar"><button id="pf-next" class="primary learning-run" type="button">1ステップ →</button><div id="pf-player"></div></div>
+        <div class="pf-secondary"><button id="pf-back" type="button" disabled class="learning-action">← 1つ戻る</button><button id="pf-reset" type="button" disabled class="learning-action">最初へ</button><button id="pf-end" type="button" class="learning-action">結果まで</button><span id="pf-progress">0 / 5 ステップ</span></div>
         <div class="pf-action"><code id="pf-operation">divide(a, b, &amp;quotient, &amp;remainder)</code><span id="pf-message">a・b の値と、商・余りを書き込む場所を divide に渡します。</span></div>
         <div id="pf-diagram" class="pf-diagram">
           <svg id="pf-wires" class="pf-wires" aria-hidden="true" focusable="false"></svg>

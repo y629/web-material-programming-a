@@ -1,0 +1,249 @@
+/* The lecture overview and resource list are shared by every lesson index. */
+.home-main {
+  padding-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.lesson-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: stretch;
+  border: 1px solid #cdd0db;
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.cover-type {
+  align-self: center;
+  padding: clamp(1.5rem, 3.6vw, 3.5rem);
+}
+
+.cover-type h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.875rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: .01em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.cover-type h1 small {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-bottom: .65rem;
+  color: var(--blue);
+  font: 700 .9375rem/1.6 var(--font);
+  letter-spacing: .04em;
+}
+
+.cover-type h1 small::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  background: currentColor;
+}
+
+.cover-type p {
+  margin-top: .9rem;
+  color: var(--secondary);
+  line-height: 1.75;
+}
+
+.cover-frame {
+  position: relative;
+  display: grid;
+  min-height: 12.5rem;
+  place-items: center;
+  padding: 1rem 3rem;
+  overflow: hidden;
+  border-radius: 0 7px 7px 0;
+  background-color: var(--blue);
+  background-image: radial-gradient(#ffffff38 .85px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.cover-illustration {
+  width: 100%;
+  max-width: 21rem;
+}
+
+.cover-illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 13.25rem;
+}
+
+.cover-frame .cover-motion-toggle {
+  right: .5rem;
+  bottom: .5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+}
+
+.lesson-topics {
+  margin-top: clamp(2rem, 4.5vw, 3.5rem);
+  scroll-margin-top: 1.5rem;
+}
+
+.topics-heading {
+  display: flex;
+  align-items: baseline;
+  gap: .875rem;
+  margin-bottom: 1rem;
+}
+
+.topics-heading h2 {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  line-height: 1.5;
+}
+
+.topics-heading > span {
+  color: var(--secondary);
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 2px solid var(--ink);
+}
+
+.topic-list li {
+  border-bottom: 1px solid #cdd0db;
+}
+
+.topic-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+  align-items: start;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  padding: 1.375rem clamp(.75rem, 2vw, 1.75rem);
+  color: var(--ink);
+  text-decoration: none;
+  background-color: var(--paper);
+}
+
+.topic-number {
+  padding-top: .3rem;
+  color: var(--blue);
+  font: 600 1.125rem/1.5 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.topic-content h3 {
+  margin: 0;
+  color: var(--blue);
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.55;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+
+.topic-content .topic-subtitle {
+  margin-top: .35rem;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.topic-content .topic-description {
+  max-width: 52rem;
+  margin-top: .25rem;
+  color: var(--secondary);
+  font-size: .9375rem;
+  line-height: 1.75;
+}
+
+.topic-content .topic-badge,
+.topic-content .topic-exercise {
+  display: inline-block;
+  margin-bottom: .35rem;
+  color: var(--secondary);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.topic-content .topic-badge {
+  padding: .0625rem .45rem;
+  border: 1px solid #a5afc4;
+  border-radius: 4px;
+  background: #f2f4f9;
+}
+
+.topic-arrow {
+  align-self: center;
+  justify-self: end;
+  color: var(--blue);
+  font: 500 1.5rem/1 var(--font);
+}
+
+.topic-list a:hover,
+.topic-list a:focus-visible {
+  background-color: var(--blue-soft);
+}
+
+.topic-list a:is(:hover, :focus-visible) h3 {
+  text-decoration-thickness: 2px;
+}
+
+/* Keep the reading position steady while moving between adjacent rows. */
+html[data-lesson-motion="on"] .topic-list a.topic-card:is(:hover, :focus-visible, :active) {
+  translate: none;
+  box-shadow: none;
+  background-image: none;
+}
+
+html[data-lesson-motion="on"] .topic-list a.topic-card:is(:hover, :focus-visible) .topic-arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 640px) {
+  .lesson-cover {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cover-type {
+    padding: 1.25rem;
+  }
+
+  .cover-frame {
+    min-height: 0;
+    padding: .5rem 2.75rem;
+    border-radius: 0 0 7px 7px;
+  }
+
+  .cover-illustration svg {
+    height: 8rem;
+  }
+
+  .topic-card {
+    grid-template-columns: minmax(0, 1fr) 1.25rem;
+    gap: .75rem;
+    padding: 1rem .75rem;
+  }
+
+  .topic-number {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .cover-frame {
+    forced-color-adjust: none;
+  }
+}

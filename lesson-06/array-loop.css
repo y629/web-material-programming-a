@@ -43,7 +43,8 @@ progress::-moz-progress-bar { background: var(--blue); }
 .metric { min-width: 0; padding: 15px 12px; background: #edf3ff; border: 2px solid transparent; border-radius: 8px; }
 .metric dt { font: 750 18px var(--mono); color: var(--blue); }
 .metric dt span { display: block; margin-top: 4px; font: 12px var(--font); color: #505a76; }
-.metric dd { margin: 12px 0 8px; font: 750 clamp(25px, 3vw, 38px) var(--mono); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.metric dd { margin: 0; }
+.metric-value { display: block; margin: 12px 0 8px; font: 750 clamp(25px, 3vw, 38px) var(--mono); line-height: 1.15; font-variant-numeric: tabular-nums; }
 .metric small { display: block; min-height: 36px; color: #505a76; font-size: 11px; overflow-wrap: anywhere; }
 .metric.changed { background: #fff1c9; border-color: #d3a634; }
 .metric.complete { border-color: #6d9f8e; background: #eaf5ef; }
@@ -64,7 +65,7 @@ progress::-moz-progress-bar { background: var(--blue); }
   .cell .state { font-size: 9px; }
   .metric { padding: 12px 8px; }
   .variables { gap: 6px; }
-  .metric dd { font-size: clamp(22px, 6vw, 30px); }
+  .metric-value { font-size: clamp(22px, 6vw, 30px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

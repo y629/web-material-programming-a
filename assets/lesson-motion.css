@@ -1,13 +1,38 @@
-/* Feedback follows the action; the underlying control never waits for it. */
-.site-header { flex-wrap: wrap; row-gap: 8px; padding-block: 12px; }
-.site-header .lesson-motion-toggle { flex: 0 0 auto; min-height: 34px; margin-left: auto; padding: 5px 10px; border: 1px solid #b0bdd9; border-radius: 6px; background: #f2f5fc; color: #344578; font: 650 12px var(--font); white-space: nowrap; box-shadow: none; }
-.site-header .lesson-motion-toggle[aria-pressed="true"] { background: #e7edff; border-color: #8da3d7; color: var(--blue); }
-.site-header .lesson-motion-toggle:disabled { color: #626a7d; cursor: default; }
-html[data-lesson-motion="on"] button:enabled:active { scale: .96; }
-html[data-lesson-motion="on"] :is(a.lecture-card, a.topic-card, .topic-navigation a) { transition: translate 160ms cubic-bezier(.2,.8,.3,1), box-shadow 160ms, background-color 160ms; }
-html[data-lesson-motion="on"] :is(a.lecture-card, a.topic-card, .topic-navigation a):is(:hover, :focus-visible) { translate: 0 -3px; box-shadow: 0 7px 0 #2e3c9e15, 0 12px 24px #17234a0d; background-image: radial-gradient(240px circle at var(--card-x, 50%) var(--card-y, 50%), #c8e5ff75, transparent); }
-html[data-lesson-motion="on"] :is(a.lecture-card, a.topic-card, .topic-navigation a):active { translate: 0 0; box-shadow: 0 2px 0 #2e3c9e18; }
-html[data-lesson-motion="on"] :is(a.lecture-card, a.topic-card):is(:hover, :focus-visible) :is(.lecture-arrow, .topic-arrow) { transform: translateX(8px); }
+/* The switch shows its state in both text and the position of the knob. */
+.site-header .lesson-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: 700 .875rem / 1.5 var(--font);
+  white-space: nowrap;
+}
+.lesson-motion-toggle::before {
+  content: "";
+  box-sizing: border-box;
+  width: 32px;
+  height: 18px;
+  border: 1px solid var(--secondary);
+  border-radius: 20px;
+  background: radial-gradient(circle at 8px center, var(--secondary) 5px, transparent 6px) white;
+}
+.lesson-motion-toggle[aria-pressed="true"]::before {
+  border-color: var(--blue);
+  background: radial-gradient(circle at 22px center, white 5px, transparent 6px) var(--blue);
+}
+.site-header .lesson-motion-toggle:hover:enabled { background: var(--blue-soft); }
+.site-header .lesson-motion-toggle:disabled { color: var(--secondary); }
+@media (forced-colors: active) {
+  .lesson-motion-toggle::before { display: none; }
+  .site-header .lesson-motion-toggle { border-color: ButtonText; }
+}
+html[data-lesson-motion="on"] :is(.lecture-arrow, .topic-arrow) { transition: transform 150ms ease-out; }
+html[data-lesson-motion="on"] :is(a.lecture-card, a.topic-card):hover :is(.lecture-arrow, .topic-arrow) { transform: translateX(3px); }
 .lesson-fx-layer { position: fixed; inset: 0; z-index: 80; overflow: hidden; pointer-events: none; contain: strict; }
 .lesson-spark { position: absolute; width: 6px; height: 6px; border-radius: 1px; pointer-events: none; }
 .lesson-player { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

@@ -7,16 +7,17 @@
   <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="./pointers.css"><link rel="stylesheet" href="./pointer-basics.css">
   <script defer src="../assets/lesson-motion.js"></script><script defer src="./pointer-model.js"></script><script defer src="./pointer-basics.js"></script>
   <link rel="stylesheet" href="../assets/lesson-motion.css">
+  <link rel="stylesheet" href="../assets/learning-ui.css">
 </head>
 <body>
   <a class="skip-link" href="#pointer-lab">教材へ移動</a>
-  <header class="site-header wrap"><a class="brand" href="../index.html"><span class="brand-mark">A<span>_</span></span><span>プログラミングA</span></a></header>
-  <main class="wrap pointer-main pb-main">
+  <header class="site-header wrap"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">A<span>_</span></span><span>プログラミングA</span></a></header>
+  <main class="wrap pointer-main pb-main learning-page">
     <nav class="breadcrumbs" aria-label="現在地"><ol><li><a href="../index.html">講義一覧</a></li><li><a href="./index.html">第13回</a></li><li><span aria-current="page">演習13-1</span></li></ol></nav>
     <h1><span>ex13-1</span>：ポインタの中身と指す先</h1>
     <p class="intro">アドレスを入れると、矢印がつながる。<code>*p_val</code> で書き換わるのは、矢印の先です。</p>
     <div class="pb-workspace">
-    <section class="pointer-source pb-source" aria-labelledby="pb-source-title"><div class="pointer-source-heading"><h2 id="pb-source-title">ex13-1.c</h2><a href="#pointer-lab">右の図を操作する →</a></div><pre tabindex="0" role="region" aria-labelledby="pb-source-title"><code id="pb-source-code"></code></pre><p id="pb-source-note" class="pointer-source-note">黄色が現在の操作。入力値もコードに反映します。</p></section>
+    <section class="pointer-source pb-source learning-panel" aria-labelledby="pb-source-title"><div class="pointer-source-heading"><h2 id="pb-source-title">ex13-1.c</h2><a href="#pointer-lab">右の図を操作する →</a></div><pre tabindex="0" role="region" aria-labelledby="pb-source-title"><code id="pb-source-code"></code></pre><p id="pb-source-note" class="pointer-source-note">黄色が現在の操作。入力値もコードに反映します。</p></section>
     <section id="pointer-lab" class="pb-workbench" tabindex="-1" aria-label="ポインタの操作">
       <div class="pb-modes" role="group" aria-label="操作モード"><button id="mode-example" type="button" aria-pressed="true">資料の流れ</button><button id="mode-free" type="button" aria-pressed="false">自分で試す</button></div>
       <details class="pb-settings"><summary>値を変えて試す</summary><div class="pb-inputs"><div class="input-row">
@@ -26,8 +27,8 @@
         <label for="add-value">加算する値<input id="add-value" type="number" min="-999" max="999" step="1" value="10" aria-describedby="pb-input-hint pb-error"></label>
       </div><p id="pb-input-hint">−999〜999の整数。値を変えて、同じ流れを試せます。</p></div></details>
       <p id="pb-error" class="input-error" role="alert" hidden></p>
-      <div class="toolbar"><button id="pb-next" class="primary" type="button">1ステップ →</button><div id="pb-player"></div></div>
-      <div class="secondary-actions"><button id="pb-back" type="button" disabled>← 1つ戻る</button><button id="pb-reset" type="button">最初へ</button><button id="pb-end" type="button">結果まで</button><button id="pb-default" type="button">資料の初期値</button><span id="pb-step-count">0 / 4 ステップ</span></div>
+      <div class="toolbar learning-toolbar"><button id="pb-next" class="primary learning-run" type="button">1ステップ →</button><div id="pb-player"></div></div>
+      <div class="secondary-actions"><button id="pb-back" type="button" disabled class="learning-action">← 1つ戻る</button><button id="pb-reset" type="button" class="learning-action">最初へ</button><button id="pb-end" type="button" class="learning-action">結果まで</button><button id="pb-default" type="button" class="learning-action">資料の初期値</button><span id="pb-step-count">0 / 4 ステップ</span></div>
       <nav id="pb-stages" class="pb-stages" aria-label="実行する操作"><button type="button" data-stage="0" aria-current="step">準備</button><button type="button" data-stage="1">① val1 を指す</button><button type="button" data-stage="2">② 値を代入</button><button type="button" data-stage="3">③ val2 を指す</button><button type="button" data-stage="4">④ 値を加算</button></nav>
       <div class="pb-operation"><span id="pb-operation-kind">準備</span><code id="pb-operation-code">int val1, val2, *p_val;</code><p id="pb-operation-note">まずは参照先を決めます。</p></div>
       <section class="pb-memory" id="pb-memory" aria-label="ポインタと変数のメモリ図">
@@ -50,7 +51,7 @@
         <button class="pb-expression pb-expression-value" type="button" data-lens="dereference" aria-pressed="false"><code>*p_val</code><strong id="pb-read-dereference">参照前</strong><span>指した先の値</span></button>
         <button class="pb-expression pb-expression-self" type="button" data-lens="self" aria-pressed="false"><code>&amp;p_val</code><strong>0x2000</strong><span>ポインタ自身のアドレス</span></button>
       </div><p id="pb-lens-note" class="pb-lens-note">p_val は、参照先のアドレスを記憶する変数です。</p></section>
-      <section class="pb-output panel" aria-labelledby="pb-output-title"><div class="pb-section-heading"><h2 id="pb-output-title">printf の表示</h2><span>表示を押すと、その時点の図を確認できます</span></div><div id="pb-output-log" class="pb-output-log" tabindex="0" role="region" aria-label="これまでのprintfの表示"><p class="pb-output-empty">まだ printf は実行していません。</p></div></section>
+      <section class="pb-output panel learning-panel" aria-labelledby="pb-output-title"><div class="pb-section-heading"><h2 id="pb-output-title">printf の表示</h2><span>表示を押すと、その時点の図を確認できます</span></div><div id="pb-output-log" class="pb-output-log" tabindex="0" role="region" aria-label="これまでのprintfの表示"><p class="pb-output-empty">まだ printf は実行していません。</p></div></section>
       <p id="pb-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
     </section>
     </div>

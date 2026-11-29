@@ -107,14 +107,17 @@
     });
   }
   function buildParameters(state) {
-    $('arg-parameters').replaceChildren(); parameterNodes = {};
+    const list = $('arg-parameters'), note = $('arg-parameters-note');
+    list.replaceChildren(); parameterNodes = {};
+    list.hidden = !state?.parameters;
+    note.hidden = !list.hidden;
     if (!state?.parameters) {
-      $('arg-parameters').append(ui.create('p', '', !state ? '入力を確認してください' : state.phase === 'ready' ? '呼び出すと仮引数ができます' : '呼出終了：仮引数は消えます'));
+      note.textContent = !state ? '入力を確認してください' : state.phase === 'ready' ? '呼び出すと仮引数ができます' : '呼出終了：仮引数は消えます';
       return;
     }
     Object.entries(state.parameters).forEach(([name, value]) => {
       const item = ui.create('div'), output = ui.create('dd', '', value);
-      item.append(ui.create('dt', '', name), output); $('arg-parameters').append(item); parameterNodes[name] = output;
+      item.append(ui.create('dt', '', name), output); list.append(item); parameterNodes[name] = output;
     });
   }
   function render(animated) {

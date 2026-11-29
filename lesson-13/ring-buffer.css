@@ -45,7 +45,7 @@
 .rb-marker { display: inline-block; padding: 1px 3px; border-radius: 3px; font: 700 10px/1.5 var(--mono); white-space: nowrap; }
 .rb-front-marker { background: #ffe5a0; color: #684600; }
 .rb-rear-marker { background: var(--blue); color: #fff; }
-.rb-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 77px; padding: 5px 3px; border: 2px solid #d0d8e9; border-radius: 7px; background: #f7f9fc; color: #7d879d; }
+.rb-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 77px; padding: 5px 3px; border: 2px solid #d0d8e9; border-radius: 7px; background: #f7f9fc; color: #505a6e; }
 .rb-index { font: 10px var(--mono); }
 .rb-value { font: 750 27px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
 .rb-address { font: 9px var(--mono); }

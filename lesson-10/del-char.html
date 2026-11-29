@@ -12,27 +12,28 @@
   <script defer src="./strings-model.js"></script>
   <script defer src="./strings.js"></script>
   <link rel="stylesheet" href="../assets/lesson-motion.css">
+  <link rel="stylesheet" href="../assets/learning-ui.css">
 </head>
 <body data-string-mode="delete">
   <a class="skip-link" href="#string-lab">教材へ移動</a>
-  <header class="site-header wrap"><a class="brand" href="../index.html"><span class="brand-mark">A<span>_</span></span><span>プログラミングA</span></a></header>
-  <main class="wrap string-main">
+  <header class="site-header wrap"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">A<span>_</span></span><span>プログラミングA</span></a></header>
+  <main class="wrap string-main learning-page">
     <nav class="breadcrumbs" aria-label="現在地"><ol><li><a href="../index.html">講義一覧</a></li><li><a href="./index.html">第10回</a></li><li><span aria-current="page">del_char</span></li></ol></nav>
     <h1><span>del_char</span>：文字を消して、詰める</h1>
     <p class="intro">指定した文字をすべて取り除き、同じ配列に残す文字を詰めます。</p>
     <section id="string-lab" tabindex="-1" aria-label="文字列から文字を削除する">
-      <div class="input-panel">
+      <div class="input-panel learning-settings">
         <div class="input-row">
           <label class="string-field" for="string-input">元の文字列<input id="string-input" type="text" value="abxxcdxxefg" maxlength="32" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="input-hint input-error"></label>
           <label class="target-field" for="delete-target">消す文字<input id="delete-target" type="text" value="x" maxlength="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="input-hint input-error"></label>
         </div>
         <p id="input-hint" class="input-hint">半角の英数字・記号で1〜32文字（空白なし）。変更すると最初に戻ります。</p>
-        <div class="presets" aria-label="入力の例"><button type="button" data-example="default">資料の例</button><button type="button" data-example="edges">先頭と末尾</button><button type="button" data-example="all">全部消す</button><button type="button" data-example="none">対象なし</button></div>
+        <div class="presets" aria-label="入力の例"><button type="button" data-example="default" class="learning-example">資料の例</button><button type="button" data-example="edges" class="learning-example">先頭と末尾</button><button type="button" data-example="all" class="learning-example">全部消す</button><button type="button" data-example="none" class="learning-example">対象なし</button></div>
       </div>
       <p id="input-error" class="input-error" role="alert" hidden></p>
-      <div class="step-toolbar"><button id="step-next" class="primary" type="button">1ステップ →</button><div id="string-player"></div></div>
-      <div class="secondary-toolbar"><button id="step-back" type="button" disabled>← 1つ戻る</button><button id="step-reset" type="button" disabled>最初へ</button><button id="step-end" type="button">結果まで</button><span id="step-count">0 / 12 ステップ</span></div>
-      <section class="array-panel" aria-labelledby="array-title">
+      <div class="step-toolbar learning-toolbar"><button id="step-next" class="primary learning-run" type="button">1ステップ →</button><div id="string-player"></div></div>
+      <div class="secondary-toolbar"><button id="step-back" type="button" disabled class="learning-action">← 1つ戻る</button><button id="step-reset" type="button" disabled class="learning-action">最初へ</button><button id="step-end" type="button" class="learning-action">結果まで</button><span id="step-count">0 / 12 ステップ</span></div>
+      <section class="array-panel learning-panel" aria-labelledby="array-title">
         <div class="panel-heading"><h2 id="array-title">文字の配列 <code>str</code></h2><span id="phase-label" class="phase-label">準備</span></div>
         <div class="char-scroll" id="char-scroll" tabindex="0" role="region" aria-label="文字の配列。長い文字列は横にスクロールできます"><div id="char-track" class="char-track"></div></div>
         <div class="legend"><span><i class="key-read" aria-hidden="true"></i>読む文字</span><span><i class="key-write" aria-hidden="true"></i>書き込む先</span><span><i class="key-skip" aria-hidden="true"></i>残さない文字</span></div>

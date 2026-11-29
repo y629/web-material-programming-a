@@ -26,11 +26,11 @@
 .sq-marker { display: block; padding: 3px 5px; border-radius: 5px; font: 700 13px/1.6 var(--mono); text-align: center; white-space: nowrap; }
 .sq-write-marker { background: var(--blue); color: #fff; }
 .sq-read-marker { background: #ffe5a0; color: #684600; }
-.sq-slot { display: grid; grid-template-columns: 66px 52px minmax(0, 1fr); align-items: center; gap: 3px 8px; min-height: 60px; padding: 8px 10px; border: 2px solid #d8deeb; border-radius: 8px; background: #f5f7fb; color: #7e879a; transition: border-color 130ms, background-color 130ms; }
+.sq-slot { display: grid; grid-template-columns: 66px 52px minmax(0, 1fr); align-items: center; gap: 3px 8px; min-height: 60px; padding: 8px 10px; border: 2px solid #d8deeb; border-radius: 8px; background: #f5f7fb; color: #505a6e; transition: border-color 130ms, background-color 130ms; }
 .sq-index { font: 12px var(--mono); }
 .sq-cell-value { font: 750 29px/1.1 var(--mono); text-align: center; font-variant-numeric: tabular-nums; }
-.sq-address { justify-self: end; color: #6e7992; font: 12px var(--mono); }
-.sq-cell-state { grid-column: 1 / -1; font-size: 10px; line-height: 1.4; color: #6e7992; text-align: right; }
+.sq-address { justify-self: end; color: #505a6e; font: 12px var(--mono); }
+.sq-cell-state { grid-column: 1 / -1; font-size: 10px; line-height: 1.4; color: #505a6e; text-align: right; }
 .sq-cell.is-occupied .sq-slot { background: #eaf0ff; border-color: #9caedf; color: var(--ink); }
 .sq-cell.is-next-out .sq-slot { border-color: #bc8414; box-shadow: inset 3px 0 #bc8414; }
 .sq-cell.is-active-in .sq-slot { background: #e4f5ec; border-color: #479977; color: #185e43; }

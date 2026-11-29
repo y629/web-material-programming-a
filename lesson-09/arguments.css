@@ -58,7 +58,7 @@
 .ex-parameters > div { flex: 1 1 65px; padding: 6px 8px; border-radius: 5px; background: #e9efff; }
 .ex-parameters dt { color: #626c86; font: 11px var(--mono); }
 .ex-parameters dd { margin: 3px 0 0; color: var(--blue); font: 750 17px var(--mono); overflow-wrap: anywhere; }
-.ex-parameters > p { align-self: center; color: #626c86; font-size: 12px; }
+.ex-parameters-note { display: flex; align-items: center; min-height: 49px; margin-top: 14px; color: #626c86; font-size: 12px; }
 .ex-work { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 15px; padding: 12px; border-radius: 7px; background: #f1f4fc; }
 .ex-work > span:first-child { color: #626c86; font-size: 11px; }
 .ex-work > strong { color: var(--blue); font-size: 16px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }

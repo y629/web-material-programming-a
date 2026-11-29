@@ -76,9 +76,9 @@
   function applyPreference() {
     const on = preferred && !reduced.matches;
     document.documentElement.dataset.lessonMotion = on ? 'on' : 'off';
-    toggle.textContent = on ? '✦ 演出 ON' : '演出 OFF';
+    toggle.textContent = on ? '演出 ON' : '演出 OFF';
     toggle.setAttribute('aria-pressed', String(on));
-    toggle.setAttribute('aria-label', reduced.matches ? 'OSの設定に合わせて演出を抑えています' : '操作時の演出を' + (on ? 'オフ' : 'オン') + 'にする');
+    toggle.setAttribute('aria-label', reduced.matches ? 'OSの設定に合わせて演出を抑えています' : '演出');
     toggle.disabled = reduced.matches;
     if (!on) clearEffects();
     document.dispatchEvent(new CustomEvent('lesson-motion-change', { detail: { enabled: on } }));
@@ -159,26 +159,4 @@
     if (target && !target.disabled && target !== toggle) pulse(target, 'focus');
   }, true);
 
-  const cards = document.querySelectorAll('a.lecture-card, a.topic-card, .topic-navigation a');
-  cards.forEach(card => {
-    const badge = card.querySelector('.lecture-number, .topic-number');
-    card.addEventListener('pointerenter', () => pulse(badge, 'focus'));
-    card.addEventListener('focus', () => pulse(badge, 'focus'));
-    card.addEventListener('pointermove', event => {
-      if (!enabled() || event.pointerType === 'touch') return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--card-x', event.clientX - rect.left + 'px');
-      card.style.setProperty('--card-y', event.clientY - rect.top + 'px');
-    });
-  });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        observer.unobserve(entry.target);
-        animate(entry.target, [{ opacity: .5, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 280, easing: 'ease-out' });
-      });
-    }, { threshold: .08 });
-    cards.forEach(card => observer.observe(card));
-  }
 })();

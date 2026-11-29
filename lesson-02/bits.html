@@ -12,22 +12,23 @@
   <script defer src="./bits-model.js"></script>
   <script defer src="./bits.js"></script>
   <link rel="stylesheet" href="../assets/lesson-motion.css">
+  <link rel="stylesheet" href="../assets/learning-ui.css">
 </head>
 <body>
   <a class="skip-link" href="#bits-lesson">教材へ移動</a>
   <header class="site-header wrap">
-    <a class="brand" href="../index.html"><span class="brand-mark">A<span>_</span></span><span>プログラミングA</span></a>
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">A<span>_</span></span><span>プログラミングA</span></a>
     <button class="reset-button" id="bits-reset" type="button">↺ 初期化</button>
   </header>
-  <main class="wrap">
+  <main class="wrap learning-page">
     <nav class="breadcrumbs" aria-label="現在地"><ol><li><a href="../index.html">講義一覧</a></li><li><a href="./index.html">第2回</a></li><li><span aria-current="page">整数型とビット列</span></li></ol></nav>
     <section class="bits-intro">
       <h1>整数型とビット列</h1>
       <p>数値を変えるとビット列が変わる。ビットを押すと数値が変わる。</p>
     </section>
-    <div class="bits-layout" id="bits-lesson">
-      <section class="bits-panel number-panel" aria-labelledby="number-title">
-        <div class="bits-panel-heading"><h2 id="number-title"><span>01</span> 型と数値</h2></div>
+    <div class="bits-layout" id="bits-lesson" tabindex="-1">
+      <section class="bits-panel number-panel learning-panel" aria-labelledby="number-title">
+        <div class="bits-panel-heading learning-panel-title"><h2 id="number-title"><span>01</span> 型と数値</h2></div>
         <div class="number-controls">
           <label class="control-label" for="integer-type">C言語の整数型</label>
           <select id="integer-type" aria-describedby="type-detail"></select>
@@ -35,13 +36,13 @@
           <label class="control-label number-label" for="decimal-input">数値 <span>10進数</span></label>
           <input id="decimal-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" value="5" aria-describedby="input-message number-range">
           <p id="input-message" class="input-message" role="status">入力とビット列は同期しています。</p>
-          <div class="value-presets" aria-label="代表的な値"><button id="value-min" type="button">最小値</button><button id="value-zero" type="button">0</button><button id="value-negative" type="button">−1</button><button id="value-max" type="button">最大値</button></div>
+          <div class="value-presets" aria-label="代表的な値"><button id="value-min" type="button" class="learning-example">最小値</button><button id="value-zero" type="button" class="learning-example">0</button><button id="value-negative" type="button" class="learning-example">−1</button><button id="value-max" type="button" class="learning-example">最大値</button></div>
           <section class="number-range" id="number-range" aria-labelledby="range-title"><h3 id="range-title">この型で表せる範囲</h3><dl><div><dt>最小値</dt><dd id="range-min">−128</dd></div><div><dt>最大値</dt><dd id="range-max">127</dd></div></dl></section>
         </div>
         <div class="type-notice" id="type-notice" role="status" hidden></div>
       </section>
-      <section class="bits-panel binary-panel" aria-labelledby="binary-title">
-        <div class="bits-panel-heading"><h2 id="binary-title"><span>02</span> ビット列</h2><span id="bit-size">8 ビット / 1 バイト</span></div>
+      <section class="bits-panel binary-panel learning-panel" aria-labelledby="binary-title">
+        <div class="bits-panel-heading learning-panel-title"><h2 id="binary-title"><span>02</span> ビット列</h2><span id="bit-size">8 ビット / 1 バイト</span></div>
         <div class="binary-body">
           <div class="current-value"><span id="current-value-label">現在の値</span><output id="current-value" for="integer-type decimal-input">5</output><div class="value-nudge" role="group" aria-label="数値を1ずつ変更"><button id="value-decrement" type="button" aria-label="値を1減らす">− 1</button><button id="value-increment" type="button" aria-label="値を1増やす">＋ 1</button></div></div>
           <div class="bit-grid-caption"><span>各ビットを押すと <strong>0 ↔ 1</strong></span><span>左が上位</span></div>

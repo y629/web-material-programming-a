@@ -1,0 +1,217 @@
+/* Structure and controls shared by the interactive exercises. The lesson
+   styles own the diagrams and the colors that indicate algorithm state. */
+.learning-page {
+  --lab-divider: #c6cad1;
+  --lab-input-line: #737984;
+  --lab-muted: #49515d;
+  --lab-surface: #f5f6f8;
+}
+
+.learning-page h1 {
+  font-size: clamp(1.65rem, 1.15rem + 1.8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.learning-page > :is(p.intro, .sort-intro, .function-intro) {
+  max-width: 58em;
+  margin: .6rem 0 clamp(1.25rem, 2.5vw, 2rem);
+  color: var(--lab-muted);
+  font-size: clamp(1rem, .95rem + .2vw, 1.125rem);
+  line-height: 1.8;
+}
+
+.learning-page .learning-panel {
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+/* The first lessons pair two work areas. Their headings should be legible
+   without competing with highlighted code, results, or the execution button. */
+.learning-page .learning-panel-title {
+  height: auto;
+  min-height: 64px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: .875rem clamp(.875rem, 1.6vw, 1.5rem);
+  border-bottom: 1px solid var(--lab-divider);
+  background: var(--lab-surface);
+  color: var(--ink);
+}
+
+.learning-page .learning-panel-title h2 {
+  color: var(--ink);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.learning-panel-title h2 > span,
+.learning-panel-title .panel-marker {
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.learning-page .learning-panel-title :is(label, .panel-detail) {
+  color: var(--lab-muted);
+}
+
+/* All settings use the same neutral surface. Colored states inside each
+   simulation still carry the meaning taught in that lesson. */
+.learning-page .learning-settings {
+  border: 1px solid var(--lab-divider);
+  border-radius: 8px;
+  background: var(--lab-surface);
+}
+
+.learning-page .learning-settings label {
+  color: var(--ink);
+}
+
+.learning-page .learning-toolbar {
+  gap: .75rem 1.25rem;
+  padding-block: .875rem;
+  border-block: 1px solid var(--lab-divider);
+  background: var(--paper);
+}
+
+.learning-page .learning-toolbar :is(.buttons, .execution-buttons, .sort-actions, .function-actions, .step-actions) {
+  align-items: center;
+  gap: .5rem;
+}
+
+/* Explicit classes keep the playback controls separate from bit toggles,
+   memory cells, and mode selectors which have their own state indicators. */
+.learning-page :is(.learning-run, .learning-action, .lesson-play, .learning-example) {
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: .5rem .875rem;
+  border: 1px solid var(--blue);
+  border-radius: .375rem;
+  background: var(--paper);
+  color: var(--blue);
+  font-family: var(--font);
+  font-size: .9375rem;
+  font-weight: 650;
+  line-height: 1.5;
+  box-shadow: none;
+}
+
+.learning-page .learning-run {
+  min-height: 48px;
+  padding-inline: 1.125rem;
+  border-color: var(--blue);
+  background: var(--blue);
+  color: white;
+  font-size: 1rem;
+}
+
+.learning-page .learning-example {
+  padding-inline: .75rem;
+  border-color: var(--lab-input-line);
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.learning-page :is(.learning-action, .learning-example, .lesson-player .lesson-play):enabled:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.learning-page .learning-run:enabled:hover {
+  background: var(--blue-dark);
+  color: white;
+}
+.learning-page .lesson-player.is-playing .lesson-play {
+  background: #fff1c9;
+  color: #614100;
+  border-color: #8a6313;
+}
+.learning-page :is(.learning-action, .learning-example, .learning-run, .lesson-player .lesson-play):disabled {
+  background: #eeeef0;
+  color: #585e68;
+  border: 1px solid #c4c6ca;
+  box-shadow: none;
+}
+
+.learning-page .lesson-speed {
+  font-size: .875rem;
+  color: var(--lab-muted);
+}
+.learning-page .lesson-speed select,
+.learning-page .learning-settings :is(input, select):not([aria-invalid="true"]),
+.learning-page .stdin-panel input:not([aria-invalid="true"]) {
+  border-color: var(--lab-input-line);
+}
+.learning-page .lesson-speed select,
+.learning-page .learning-settings select,
+.learning-page .learning-panel-title select {
+  min-height: 44px;
+  font-size: 1rem;
+}
+
+.learning-page :is(.input-hint, .sort-input-note, .sort-axis-note,
+    .call-input-note, .ex-input-note, .pointer-source-note,
+    .sort-counts-note, .pf-model-note, .lesson-preset-row > span),
+.learning-page :is(.matrix-sizes, .pf-inputs) > p {
+  color: var(--lab-muted);
+  font-size: .875rem;
+  line-height: 1.65;
+}
+
+.learning-page details > summary {
+  min-height: 44px;
+  align-content: center;
+  padding-block: .625rem;
+  cursor: pointer;
+}
+.learning-page details > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* Keep the inputs legible when an element is outside the active range. */
+.learning-page .search-cell.excluded:where(:not(.current, .found)),
+.learning-page .sort-item.is-outside:where(:not(.is-active, .is-changing, .is-candidate)) {
+  opacity: 1;
+  background: #f1f2f4;
+  border-style: dashed;
+}
+.learning-page .sort-item.is-outside:where(:not(.is-active, .is-changing, .is-candidate)) .sort-bar {
+  border-color: #7a808b;
+  background: #b9bec7;
+}
+.learning-page .search-cell.excluded:where(:not(.current, .found)) :is(input, label, .cell-state),
+.learning-page .sort-item.is-outside:where(:not(.is-active, .is-changing, .is-candidate)) :is(.sort-value, .sort-index, .sort-item-status) {
+  color: var(--lab-muted);
+}
+
+@media (max-width: 48rem), (max-height: 34rem) {
+  /* Wrapping controls need to scroll with the page on small viewports. */
+  .learning-page .learning-toolbar {
+    position: static;
+  }
+}
+
+@media (max-width: 35rem) {
+  .learning-page .learning-toolbar {
+    gap: .625rem;
+    padding-block: .75rem;
+  }
+  .learning-page .learning-toolbar :is(.buttons, .execution-buttons, .sort-actions, .function-actions, .step-actions) {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .learning-page .learning-toolbar .buttons > button {
+    flex: 1 1 auto;
+  }
+  .learning-page .learning-toolbar .lesson-player {
+    width: 100%;
+  }
+}

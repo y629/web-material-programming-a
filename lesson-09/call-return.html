@@ -14,29 +14,30 @@
   <script defer src="./functions-ui.js"></script>
   <script defer src="./call-return.js"></script>
   <link rel="stylesheet" href="../assets/lesson-motion.css">
+  <link rel="stylesheet" href="../assets/learning-ui.css">
 </head>
 <body>
   <a class="skip-link" href="#call-lab">教材へ移動</a>
-  <header class="site-header wrap"><a class="brand" href="../index.html"><span class="brand-mark">A<span>_</span></span><span>プログラミングA</span></a></header>
-  <main class="wrap function-main">
+  <header class="site-header wrap"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">A<span>_</span></span><span>プログラミングA</span></a></header>
+  <main class="wrap function-main learning-page">
     <nav class="breadcrumbs" aria-label="現在地"><ol><li><a href="../index.html">講義一覧</a></li><li><a href="./index.html">第9回</a></li><li><span aria-current="page">呼び出しと戻り値</span></li></ol></nav>
     <h1>関数を呼んで、戻り値を受け取る</h1>
     <p class="function-intro">値を渡す、計算する、戻って続きを実行する。いま動いている関数を追いかけます。</p>
     <section id="call-lab" tabindex="-1" aria-label="関数呼び出しの可視化">
-      <div class="function-controls">
+      <div class="function-controls learning-toolbar">
         <div class="function-actions">
-          <button id="call-next" class="primary" type="button">1ステップ →</button>
-          <button id="call-back" type="button" disabled>← 1つ戻る</button>
-          <button id="call-reset" type="button" disabled>最初へ</button>
-          <button id="call-end" type="button">結果まで</button>
+          <button id="call-next" class="primary learning-run" type="button">1ステップ →</button>
+          <button id="call-back" type="button" disabled class="learning-action">← 1つ戻る</button>
+          <button id="call-reset" type="button" disabled class="learning-action">最初へ</button>
+          <button id="call-end" type="button" class="learning-action">結果まで</button>
         </div>
         <div id="call-player"></div>
       </div>
       <div class="call-options">
         <div class="function-presets" aria-label="入力の例">
-          <button type="button" data-call-preset="3,5">3 ＋ 5</button>
-          <button type="button" data-call-preset="-3,5">−3 ＋ 5</button>
-          <button type="button" data-call-preset="0,7">0 ＋ 7</button>
+          <button type="button" data-call-preset="3,5" class="learning-example">3 ＋ 5</button>
+          <button type="button" data-call-preset="-3,5" class="learning-example">−3 ＋ 5</button>
+          <button type="button" data-call-preset="0,7" class="learning-example">0 ＋ 7</button>
         </div>
         <output id="call-progress" class="function-progress" aria-live="off">0 / 4 ステップ</output>
       </div>
@@ -49,7 +50,7 @@
       </ol>
       <p id="call-error" class="input-error" role="alert" hidden></p>
       <div class="call-diagram">
-        <article id="call-main-panel" class="function-panel call-scope" aria-labelledby="call-main-heading">
+        <article id="call-main-panel" class="function-panel call-scope learning-panel" aria-labelledby="call-main-heading">
           <div class="call-scope-heading"><h2 id="call-main-heading"><code>main</code></h2><span id="call-main-status" class="function-status">実行中</span></div>
           <p class="call-scope-caption">呼び出す側の変数</p>
           <div class="call-arguments">
@@ -64,7 +65,7 @@
           <div id="call-copy-route" class="call-route call-copy-route"><span>引数をコピー</span><strong id="call-copy-values">3 · 5</strong><span class="call-route-arrow" aria-hidden="true">→</span></div>
           <div id="call-return-route" class="call-route call-return-route"><span>戻り値</span><div class="call-typed-value"><span class="return-type-label type-int">int</span><strong id="call-return-route-value">—</strong></div><span class="call-route-arrow" aria-hidden="true">←</span></div>
         </div>
-        <article id="call-add-panel" class="function-panel call-scope" aria-labelledby="call-add-heading">
+        <article id="call-add-panel" class="function-panel call-scope learning-panel" aria-labelledby="call-add-heading">
           <div class="call-scope-heading"><h2 id="call-add-heading"><code>add</code></h2><span id="call-add-status" class="function-status">呼び出し前</span></div>
           <p class="call-type-heading">戻り値の型 <span class="return-type-label type-int">int</span></p>
           <pre class="function-code call-definition" tabindex="0" role="region" aria-label="add 関数の定義"><code><span class="code-type code-return-type type-int">int</span> add(int a, int b) {
