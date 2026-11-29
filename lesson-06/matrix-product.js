@@ -171,13 +171,22 @@
     return value < 0 ? '(' + number(value) + ')' : number(value);
   }
 
-  function revealCell(cell) {
+  function revealCell(cell, behavior = motion?.enabled ? 'smooth' : 'instant') {
     const wrap = cell.closest('.matrix-table-wrap');
+    if (wrap.scrollWidth <= wrap.clientWidth) return;
     const bounds = wrap.getBoundingClientRect(), rect = cell.getBoundingClientRect();
-    if (rect.left < bounds.left || rect.right > bounds.right) {
-      wrap.scrollTo({ left: wrap.scrollLeft + rect.left - bounds.left - (bounds.width - rect.width) / 2, behavior: motion?.enabled ? 'smooth' : 'auto' });
+    const rowHeading = cell.parentElement.firstElementChild.getBoundingClientRect();
+    const gap = parseFloat(getComputedStyle(cell.closest('table')).borderSpacing);
+    const left = rowHeading.right + gap;
+    const right = bounds.right - gap;
+    if (rect.left < left || rect.right > right) {
+      wrap.scrollBy({ left: (rect.left + rect.right - left - right) / 2, behavior });
     }
   }
+
+  byId('matrix-lab').addEventListener('focusin', event => {
+    if (event.target.matches('.matrix-cell input')) revealCell(event.target.closest('td'), 'instant');
+  });
 
   function render(animate) {
     const state = trace[cursor];
